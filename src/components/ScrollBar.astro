@@ -1,0 +1,69 @@
+<div class="page-bar" data-page-bar aria-hidden="true"><i></i></div>
+<style is:global>
+/* Takes over only with a mouse; touch screens keep their own. */
+.page-bar{display:none}
+@media not all and (pointer:coarse){
+  html.has-page-bar{scrollbar-width:none}
+  html.has-page-bar::-webkit-scrollbar{display:none}
+  .has-page-bar .page-bar{display:block;position:fixed;z-index:1001;top:0;right:0;bottom:0;width:16px;touch-action:none}
+  .page-bar:before{content:"";position:absolute;inset:6px 7px;border-radius:2px;background:#16283e}
+  .page-bar i{position:absolute;top:6px;right:4px;width:8px;border-radius:4px;background:linear-gradient(#6fb3ff,#2f66e8 55%,#554cff);box-shadow:0 0 14px rgba(64,124,255,.4);transform-origin:50% 0;will-change:transform}
+  .page-bar:hover i,.page-bar.is-held i{box-shadow:0 0 20px rgba(96,150,255,.75);filter:brightness(1.15)}
+  html.light .page-bar:before{background:#d3deee}
+  html.page-bar-held{user-select:none}
+  .page-bar.is-idle{visibility:hidden}
+}
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-page-bar]');
+  const thumb = bar?.querySelector<HTMLElement>('i');
+  if (bar && thumb) {
+    const page = document.documentElement;
+    const EDGE = 6;
+    let range = 0;
+    let room = 0;
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      thumb.style.transform = `translateY(${range ? (Math.min(Math.max(scrollY, 0), range) / range) * room : 0}px)`;
+    };
+    const queue = () => { frame ||= requestAnimationFrame(place); };
+    const measure = () => {
+      const track = innerHeight - 2 * EDGE;
+      const height = Math.max(44, track * innerHeight / page.scrollHeight);
+      range = page.scrollHeight - innerHeight;
+      room = track - height;
+      thumb.style.height = `${height}px`;
+      bar.classList.toggle('is-idle', range < 1);
+      queue();
+    };
+    let grip: number | undefined;
+    const drag = (y: number) => {
+      if (grip !== undefined && room > 0) scrollTo({ top: ((y - EDGE - grip) / room) * range, behavior: 'instant' });
+    };
+    const release = () => {
+      grip = undefined;
+      bar.classList.remove('is-held');
+      page.classList.remove('page-bar-held');
+    };
+    bar.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      const box = thumb.getBoundingClientRect();
+      const on = event.clientY >= box.top && event.clientY <= box.bottom;
+      // A press beside the thumb brings its middle there.
+      grip = on ? event.clientY - box.top : box.height / 2;
+      bar.setPointerCapture(event.pointerId);
+      bar.classList.add('is-held');
+      page.classList.add('page-bar-held');
+      if (!on) drag(event.clientY);
+    });
+    bar.addEventListener('pointermove', (event) => drag(event.clientY));
+    bar.addEventListener('lostpointercapture', release);
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', measure);
+    new ResizeObserver(measure).observe(document.body);
+    page.classList.add('has-page-bar');
+    measure();
+  }
+</script>
