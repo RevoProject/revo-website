@@ -31,6 +31,20 @@ The processes exchange typed, length-prefixed JSON messages over a local socket 
 - Themes (`.revotheme`) and templates of scenes or sources (`.revotemplate`, with an optional password)
 - Preview, Debug Console, and Browser Interaction windows
 
+## Try it before installing
+
+The website has an interactive preview of the RevoStream window, in the Features section: [English](https://revostream.in/#features), [Polish](https://revostream.in/pl/#features). It needs no installation or account and runs in the browser, on computers and phones.
+
+It is a mockup of the interface for getting to know the application, not the application itself: nothing is captured, recorded, or streamed, and changes are lost when the page is reloaded. What can be tried:
+
+- Switching scenes, adding scenes, and the studio mode with its preview
+- Adding sources, changing their order, hiding and locking them, and editing the text of text sources
+- Moving sources in the Graphic Planner
+- Audio Mixer volumes and muting, and choosing a transition
+- Turning plugins off, which takes their sources out of Add Source
+- Themes, an example of a template import, undo, and redo
+- The states of the Go live and Record buttons
+
 ## Packages
 
 - **Linux:** tar.gz, .run, DEB, RPM, AppImage
@@ -52,11 +66,17 @@ Social channels: [YouTube](https://youtube.com/@itvt_pl), [Instagram](https://in
 
 ## Roadmap
 
-- **Q2, streaming core (in progress):** native capture pipeline, stream output, and scene rendering
-- **Q3, production layer (planned):** dynamic scene switching, overlays, and production controls
-- **Q4, cross-platform (planned):** stable desktop builds and platform-specific integrations
+### Done
+- **Native core:** GPUI interface and the separate revo-engine process for capture, recording, and streaming
+- **Production tools:** scenes and sources, custom transitions, audio mixer, Graphic Planner, shortcuts, themes, and templates
 
-Open tasks of the move to GPUI: removing the old Tauri and Svelte code, the embedded browser dock, the tray icon on Windows and macOS, global shortcuts on Wayland, Windows, and macOS, and checks on real macOS hardware.
+### In progress
+- **Version 0.5:** finishing the move to GPUI, which means removing the last of the old Tauri and Svelte code and checking the packages on clean systems
+
+### Planned
+- **Stable macOS:** from beta to stable support, verified on real Mac hardware
+- **More plugins:** a wider choice of plugins
+- **Automation:** more tools that help automate streams and recordings
 
 ## Docs
 
