@@ -601,3 +601,33 @@ img,svg{max-width:100%}
     flex: 0 0 200px;
   }
 }
+
+
+/* Platform tiles: the badge sits under the name, so no language pushes it out. */
+.platform{display:grid!important;grid-template-columns:20px minmax(0,1fr);column-gap:12px!important;row-gap:5px!important;align-content:center;height:auto!important;min-height:66px;padding:11px 14px!important}
+.platform svg{grid-row:1 / span 2}
+.platform .tag{margin:0!important;justify-self:start;font-size:9px!important}
+@media(max-width:650px){
+  .platforms{grid-template-columns:1fr!important;gap:8px!important}
+  .platform{grid-template-columns:20px minmax(0,1fr) auto;min-height:50px}
+  .platform svg{grid-row:auto}
+  .platform:last-child{grid-column:auto}
+}
+
+/* Light theme: the main button keeps white text, the label gets a clean tint. */
+html.light .btn.primary{color:#fff!important}
+html.light .eyebrow{background:#e9f0fe!important;border-color:#c3d5fa!important}
+
+/* Phone rhythm: one distance between sections, and nothing past the edge. */
+@media(max-width:650px){
+  .section,.section.tight,.switch-section,.product-compare{padding:34px 0!important}
+  .demo-section{padding:14px 0 26px}
+  .reason-side .quote{margin-top:10px}
+  .eyebrow{gap:9px;padding:9px 13px;font-size:10px;letter-spacing:.05em;white-space:nowrap}
+  html.tour-held .back-to-top{opacity:0;visibility:hidden}
+}
+@media(max-width:480px){
+  nav .gh{flex:0 0 42px;width:42px;padding:0!important;gap:0;justify-content:center;font-size:0}
+}
+/* The hero has the same link. */
+@media(max-width:360px){nav .gh{display:none}}
