@@ -31,7 +31,9 @@ export function mount(root: HTMLElement) {
   let count = 0;
   const muted = new Set<string>();
   const volumes: Record<string, number> = { Desktop: 80, Microphone: 65, Music: 40 };
+  // Modules that are off, and what the Plugins window changes until it is saved.
   const off = new Set<string>();
+  let offDraft = new Set<string>();
   const past: string[] = [];
   const future: string[] = [];
 
@@ -126,11 +128,14 @@ export function mount(root: HTMLElement) {
 
   const modals: Record<string, () => string> = {
     'add-source': () => {
+      // A module that is off brings no sources.
+      const available = newSources.filter((entry) => !off.has(entry[2]));
       let body = '<div class="r-field">Search source types…</div>';
-      for (const group of new Set(newSources.map((entry) => entry[4]))) {
+      if (!available.length) body += '<div class="r-muted">Every module with sources is off. Turn one on in Plugins.</div>';
+      for (const group of new Set(available.map((entry) => entry[4]))) {
         body += `<div class="r-group">${group}</div><div class="r-tiles">`;
         newSources.forEach(([, name, plugin, image, its], index) => {
-          if (its === group) body += `<button type="button" class="r-tile" data-new="${index}">${icon(image, 20)}<span><b>${name}</b><small>${plugin}</small></span></button>`;
+          if (its === group && !off.has(plugin)) body += `<button type="button" class="r-tile" data-new="${index}">${icon(image, 20)}<span><b>${name}</b><small>${plugin}</small></span></button>`;
         });
         body += '</div>';
       }
@@ -148,8 +153,8 @@ export function mount(root: HTMLElement) {
     plugins: () => {
       const all = [...new Set(newSources.map((entry) => entry[2])), 'obs-filters', 'obs-transitions', 'obs-x264', 'obs-vst', 'rtmp-services'];
       return shell('Plugins', 800, `<div class="r-columns" style="grid-template-columns:200px 1fr"><div><div class="r-muted">Profiles</div><div class="r-nav is-on">default (applied)</div><div class="r-nav">+ New profile</div></div>` +
-        `<div><div class="r-muted">Discovered modules (${all.length})</div>${all.map((name) => `<div class="r-line"><span>${name}</span><button type="button" class="r-act${off.has(name) ? '' : ' is-accent'}" data-do="module" data-id="${name}" aria-pressed="${!off.has(name)}" style="height:27px">${off.has(name) ? 'Off' : 'On'}</button></div>`).join('')}</div></div>`,
-        act('close', 'Cancel') + act('close', 'Save', true), 560);
+        `<div><div class="r-muted">Discovered modules (${all.length})</div>${all.map((name) => `<div class="r-line"><span>${name}</span><button type="button" class="r-act${offDraft.has(name) ? '' : ' is-accent'}" data-do="module" data-id="${name}" aria-pressed="${!offDraft.has(name)}" style="height:27px">${offDraft.has(name) ? 'Off' : 'On'}</button></div>`).join('')}</div></div>`,
+        act('close', 'Cancel') + act('save-modules', 'Save', true), 560);
     },
     templates: () => shell('Templates', 560, `<div class="r-card2"><button type="button" data-do="import">${icon('folder', 26)}<b>Import a template</b><small>Opens a .revotemplate file. You see what is in it and choose what to add.</small></button>` +
       `<button type="button" data-do="close">${icon('plus', 26)}<b>Create a template</b><small>Saves scenes or sources, with their filters, images, and other files.</small></button></div>`, act('close', 'Cancel')),
@@ -166,6 +171,7 @@ export function mount(root: HTMLElement) {
     },
   };
   const show = (name: string) => {
+    if (name === 'plugins' && modal !== 'plugins') offDraft = new Set(off);
     modal = name;
     layer.hidden = !modals[name];
     const scroll = layer.querySelector('.r-modal>div')?.scrollTop ?? 0;
@@ -219,7 +225,8 @@ export function mount(root: HTMLElement) {
     mute: (id) => { if (!muted.delete(id)) muted.add(id); show('mixer'); },
     quieter: (id) => { volumes[id] = Math.max(0, volumes[id] - 5); show('mixer'); },
     louder: (id) => { volumes[id] = Math.min(200, volumes[id] + 5); show('mixer'); },
-    module: (id) => { if (!off.delete(id)) off.add(id); show('plugins'); },
+    module: (id) => { if (!offDraft.delete(id)) offDraft.add(id); show('plugins'); },
+    'save-modules': () => { off.clear(); offDraft.forEach((name) => off.add(name)); show(''); },
     'apply-kind': () => { kind = draft; show(''); },
     import: () => {
       remember();
