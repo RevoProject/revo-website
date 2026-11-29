@@ -637,3 +637,11 @@ html.light .reason-point .point-icon{color:color-mix(in srgb,var(--point) 62%,#1
 .reason-side .quote{margin:0;max-width:24ch;font-size:clamp(24px,2.3vw,32px);line-height:1.25;text-wrap:balance}
 @media(max-width:1100px){.reason-side .quote{max-width:none}}
 @media(max-width:650px){.reason-side{padding:24px;gap:14px}.reason-side .quote{font-size:21px}}
+
+/* Roadmap states, in the colors of the platform badges. */
+.status-badge{white-space:nowrap}
+.status-badge.is-done{color:#4bd58b;border-color:#20583e;background:#0b2218}
+.status-badge.is-now{color:#ffd24a;border-color:#6b5312;background:#2a2108}
+html.light .status-badge.is-done{color:#14683a!important;border-color:#a9dcbf!important;background:#e8f8ee!important}
+html.light .status-badge.is-now{color:#7a5600!important;border-color:#ecd07a!important;background:#fff5d3!important}
+html.light .timeline{background:none!important;box-shadow:none!important}

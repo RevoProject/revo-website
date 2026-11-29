@@ -155,14 +155,27 @@ export interface SiteContent {
     roadmap: string;
     whatSNext: string;
     milestonesStayVisibleButTheyCome: string;
+    done: string;
     inProgress: string;
-    nativeCapturePipelineStreamOutputAnd: string;
-    q3ProductionLayer: string;
     planned: string;
-    scenesSourcesTransitions: string;
-    dynamicSceneSwitchingOverlaysAndProduction: string;
-    planned2: string;
-    stableDesktopBuildsAndPlatformSpecific: string;
+    coreName: string;
+    coreTags: string;
+    coreText: string;
+    productionName: string;
+    productionTags: string;
+    productionText: string;
+    releaseName: string;
+    releaseTags: string;
+    releaseText: string;
+    macosName: string;
+    macosTags: string;
+    macosText: string;
+    pluginsName: string;
+    pluginsTags: string;
+    pluginsText: string;
+    automationName: string;
+    automationTags: string;
+    automationText: string;
   };
   history: {
     history: string;
@@ -332,15 +345,28 @@ export const productContent: Record<Language, SiteContent> = {
     "roadmap": {
       "roadmap": "Roadmap",
       "whatSNext": "What's next.",
-      "milestonesStayVisibleButTheyCome": "Milestones stay visible — but they come after you've seen the product and understood why it exists.",
+      "milestonesStayVisibleButTheyCome": "What already works, what is being finished, and where RevoStream goes from here.",
+      "done": "Done",
       "inProgress": "In progress",
-      "nativeCapturePipelineStreamOutputAnd": "Native capture pipeline, stream output and scene rendering.",
-      "q3ProductionLayer": "Q3 — PRODUCTION LAYER",
       "planned": "Planned",
-      "scenesSourcesTransitions": "Scenes · Sources · Transitions",
-      "dynamicSceneSwitchingOverlaysAndProduction": "Dynamic scene switching, overlays and production controls.",
-      "planned2": "Planned",
-      "stableDesktopBuildsAndPlatformSpecific": "Stable desktop builds and platform-specific integrations."
+      "coreName": "Native core",
+      "coreTags": "GPUI · revo-engine · libobs",
+      "coreText": "A native Rust interface and a separate engine process for capture, recording and streaming.",
+      "productionName": "Production tools",
+      "productionTags": "Scenes · Transitions · Themes · Templates",
+      "productionText": "Scenes and sources, custom transitions, the audio mixer, Graphic Planner, shortcuts, themes and templates.",
+      "releaseName": "Version 0.5",
+      "releaseTags": "Linux · Windows",
+      "releaseText": "Finishing the move to GPUI: removing the last of the old Tauri code and checking the packages on clean systems.",
+      "macosName": "Stable macOS",
+      "macosTags": "Beta → Stable",
+      "macosText": "From beta to stable support, verified on real Mac hardware.",
+      "pluginsName": "More plugins",
+      "pluginsTags": "Plugins",
+      "pluginsText": "A wider choice of plugins that extend what your studio can do.",
+      "automationName": "Automation",
+      "automationTags": "Streaming · Recording",
+      "automationText": "More tools that help automate your streams and recordings."
     },
     "history": {
       "history": "History",
@@ -508,15 +534,28 @@ export const productContent: Record<Language, SiteContent> = {
     "roadmap": {
       "roadmap": "Plan rozwoju",
       "whatSNext": "Co dalej.",
-      "milestonesStayVisibleButTheyCome": "Kamienie milowe pozostają widoczne — ale pojawiają się dopiero po poznaniu produktu i zrozumieniu, dlaczego powstaje.",
+      "milestonesStayVisibleButTheyCome": "Co już działa, co kończymy i dokąd zmierza RevoStream.",
+      "done": "Gotowe",
       "inProgress": "W trakcie",
-      "nativeCapturePipelineStreamOutputAnd": "Natywny pipeline przechwytywania, wyjście streamu i renderowanie scen.",
-      "q3ProductionLayer": "Q3 — WARSTWA PRODUKCYJNA",
       "planned": "Planowane",
-      "scenesSourcesTransitions": "Sceny i Źródła · Przejścia",
-      "dynamicSceneSwitchingOverlaysAndProduction": "Dynamiczne przełączanie scen, nakładki i sterowanie produkcją.",
-      "planned2": "Planowane",
-      "stableDesktopBuildsAndPlatformSpecific": "Stabilne wersje desktopowe i integracje specyficzne dla platform."
+      "coreName": "Natywny core",
+      "coreTags": "GPUI · revo-engine · libobs",
+      "coreText": "Natywny interfejs w Rust i osobny proces silnika do przechwytywania, nagrywania i streamowania.",
+      "productionName": "Narzędzia produkcyjne",
+      "productionTags": "Sceny · Przejścia · Motywy · Szablony",
+      "productionText": "Sceny i źródła, własne przejścia, mikser audio, Graphic Planner, skróty, motywy i szablony.",
+      "releaseName": "Wersja 0.5",
+      "releaseTags": "Linux · Windows",
+      "releaseText": "Kończymy przejście na GPUI: usuwamy resztę starego kodu Tauri i sprawdzamy pakiety na czystych systemach.",
+      "macosName": "Stabilny macOS",
+      "macosTags": "Beta → Stabilna",
+      "macosText": "Od wersji beta do stabilnego wsparcia, sprawdzonego na prawdziwych komputerach Mac.",
+      "pluginsName": "Więcej pluginów",
+      "pluginsTags": "Pluginy",
+      "pluginsText": "Szerszy wybór pluginów, które rozszerzają możliwości Twojego studia.",
+      "automationName": "Automatyzacja",
+      "automationTags": "Transmisje · Nagrania",
+      "automationText": "Więcej narzędzi wspomagających automatyzację transmisji i nagrywania."
     },
     "history": {
       "history": "Historia",
