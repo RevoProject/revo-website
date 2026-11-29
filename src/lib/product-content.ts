@@ -8,14 +8,13 @@ export interface SiteContent {
     history: string;
   };
   hero: {
+    stream: string;
     withoutLimits: string;
     theOpenSourceAlternativeToClosed: string;
     downloadForLinux: string;
     viewOnGithub: string;
     availableFor: string;
     stable: string;
-    experimental: string;
-    experimental2: string;
   };
   demo: {
     productDemo: string;
@@ -26,6 +25,9 @@ export interface SiteContent {
     goLive: string;
     revostreamControlCenter: string;
     scenesSourcesToolsAndLiveProduction: string;
+    tryIt: string;
+    skip: string;
+    mockupLabel: string;
   };
   features: {
     features: string;
@@ -72,7 +74,7 @@ export interface SiteContent {
     openByDesign: string;
     builtInPublicWithACodebase: string;
     builtForDevelopers: string;
-    rustTauriSvelteAndLibobsForm: string;
+    rustGpuiAndLibobsForm: string;
     theRevoIdea: string;
     yourStreamShouldBeInfrastructureYou: string;
     builtOnLibobsTodayBuildingIts: string;
@@ -116,6 +118,8 @@ export interface SiteContent {
     theExperienceOfAModernStudio: string;
     yourObsConceptsAndEcosystemWith: string;
     capability: string;
+    operatingSystems: string;
+    yes: string;
     interface: string;
     classic: string;
     creatorFocused: string;
@@ -152,14 +156,27 @@ export interface SiteContent {
     roadmap: string;
     whatSNext: string;
     milestonesStayVisibleButTheyCome: string;
+    done: string;
     inProgress: string;
-    nativeCapturePipelineStreamOutputAnd: string;
-    q3ProductionLayer: string;
     planned: string;
-    scenesSourcesTransitions: string;
-    dynamicSceneSwitchingOverlaysAndProduction: string;
-    planned2: string;
-    stableDesktopBuildsAndPlatformSpecific: string;
+    coreName: string;
+    coreTags: string;
+    coreText: string;
+    productionName: string;
+    productionTags: string;
+    productionText: string;
+    releaseName: string;
+    releaseTags: string;
+    releaseText: string;
+    macosName: string;
+    macosTags: string;
+    macosText: string;
+    pluginsName: string;
+    pluginsTags: string;
+    pluginsText: string;
+    automationName: string;
+    automationTags: string;
+    automationText: string;
   };
   history: {
     history: string;
@@ -190,15 +207,13 @@ export const productContent: Record<Language, SiteContent> = {
       "history": "History"
     },
     "hero": {
-      "stream": "Stream",
+      "stream": "STREAM",
       "withoutLimits": "WITHOUT LIMITS",
       "theOpenSourceAlternativeToClosed": "The open-source alternative to closed streaming studios.",
       "downloadForLinux": " Download for Linux ",
       "viewOnGithub": " View on GitHub",
       "availableFor": "Available for",
-      "stable": "Stable",
-      "experimental": "Experimental",
-      "experimental2": "Experimental"
+      "stable": "Stable"
     },
     "demo": {
       "productDemo": "Product demo",
@@ -208,7 +223,10 @@ export const productContent: Record<Language, SiteContent> = {
       "record": "● Record",
       "goLive": "⌁ Go live",
       "revostreamControlCenter": "RevoStream Control Center",
-      "scenesSourcesToolsAndLiveProduction": " · scenes, sources, tools and live production"
+      "scenesSourcesToolsAndLiveProduction": " · scenes, sources, tools and live production",
+      "skip": "Skip to content",
+      "tryIt": "Try it: the buttons work. Nothing is recorded or sent.",
+      "mockupLabel": "Interactive mockup of the RevoStream window"
     },
     "features": {
       "features": "Features",
@@ -255,7 +273,7 @@ export const productContent: Record<Language, SiteContent> = {
       "openByDesign": "Open by design",
       "builtInPublicWithACodebase": "Built in public with a codebase the community can follow.",
       "builtForDevelopers": "Built for developers",
-      "rustTauriSvelteAndLibobsForm": "Rust, Tauri, Svelte and libobs form the foundation.",
+      "rustGpuiAndLibobsForm": "Rust, GPUI and libobs form the foundation.",
       "theRevoIdea": "THE REVO IDEA",
       "yourStreamShouldBeInfrastructureYou": "“Your stream should be infrastructure you control — not a service you rent.”",
       "builtOnLibobsTodayBuildingIts": "Built on libobs today. Building its own Rust core for tomorrow. The goal is a desktop stack that stays close to the user and becomes increasingly native over time."
@@ -299,6 +317,8 @@ export const productContent: Record<Language, SiteContent> = {
       "theExperienceOfAModernStudio": "The experience of a modern studio.",
       "yourObsConceptsAndEcosystemWith": "Your OBS concepts and ecosystem — with a modern desktop experience and a roadmap toward a Rust-native architecture.",
       "capability": "Capability",
+      "operatingSystems": "Operating systems",
+      "yes": "Yes",
       "interface": "Interface",
       "classic": "Classic",
       "creatorFocused": "Creator-focused",
@@ -334,15 +354,28 @@ export const productContent: Record<Language, SiteContent> = {
     "roadmap": {
       "roadmap": "Roadmap",
       "whatSNext": "What's next.",
-      "milestonesStayVisibleButTheyCome": "Milestones stay visible — but they come after you've seen the product and understood why it exists.",
+      "milestonesStayVisibleButTheyCome": "What already works, what is being finished, and where RevoStream goes from here.",
+      "done": "Done",
       "inProgress": "In progress",
-      "nativeCapturePipelineStreamOutputAnd": "Native capture pipeline, stream output and scene rendering.",
-      "q3ProductionLayer": "Q3 — PRODUCTION LAYER",
       "planned": "Planned",
-      "scenesSourcesTransitions": "Scenes · Sources · Transitions",
-      "dynamicSceneSwitchingOverlaysAndProduction": "Dynamic scene switching, overlays and production controls.",
-      "planned2": "Planned",
-      "stableDesktopBuildsAndPlatformSpecific": "Stable desktop builds and platform-specific integrations."
+      "coreName": "Native core",
+      "coreTags": "GPUI · revo-engine · libobs",
+      "coreText": "A native Rust interface and a separate engine process for capture, recording and streaming.",
+      "productionName": "Production tools",
+      "productionTags": "Scenes · Transitions · Themes · Templates",
+      "productionText": "Scenes and sources, custom transitions, the audio mixer, Graphic Planner, shortcuts, themes and templates.",
+      "releaseName": "Version 0.5",
+      "releaseTags": "Linux · Windows",
+      "releaseText": "Finishing the move to GPUI: removing the last of the old Tauri code and checking the packages on clean systems.",
+      "macosName": "Stable macOS",
+      "macosTags": "Beta → Stable",
+      "macosText": "From beta to stable support, verified on real Mac hardware.",
+      "pluginsName": "More plugins",
+      "pluginsTags": "Plugins",
+      "pluginsText": "A wider choice of plugins that extend what your studio can do.",
+      "automationName": "Automation",
+      "automationTags": "Streaming · Recording",
+      "automationText": "More tools that help automate your streams and recordings."
     },
     "history": {
       "history": "History",
@@ -371,15 +404,13 @@ export const productContent: Record<Language, SiteContent> = {
       "history": "Historia"
     },
     "hero": {
-      "stream": "Streamuj",
+      "stream": "STREAMUJ",
       "withoutLimits": "BEZ OGRANICZEŃ",
       "theOpenSourceAlternativeToClosed": "Otwarta alternatywa dla zamkniętych studiów streamingowych.",
       "downloadForLinux": " Pobierz dla Linux ",
       "viewOnGithub": " Zobacz na GitHub",
       "availableFor": "Dostępne dla",
-      "stable": "Stabilna",
-      "experimental": "Eksperymentalna",
-      "experimental2": "Eksperymentalna"
+      "stable": "Stabilna"
     },
     "demo": {
       "productDemo": "Demo produktu",
@@ -389,7 +420,10 @@ export const productContent: Record<Language, SiteContent> = {
       "record": "● Nagraj",
       "goLive": "⌁ Rozpocznij transmisję",
       "revostreamControlCenter": "Centrum sterowania RevoStream",
-      "scenesSourcesToolsAndLiveProduction": " · sceny, źródła, narzędzia i produkcja na żywo"
+      "scenesSourcesToolsAndLiveProduction": " · sceny, źródła, narzędzia i produkcja na żywo",
+      "skip": "Przejdź do treści",
+      "tryIt": "Wypróbuj: przyciski działają. Nic nie jest nagrywane ani wysyłane.",
+      "mockupLabel": "Interaktywny podgląd okna RevoStream"
     },
     "features": {
       "features": "Funkcje",
@@ -436,7 +470,7 @@ export const productContent: Record<Language, SiteContent> = {
       "openByDesign": "Otwarte z założenia",
       "builtInPublicWithACodebase": "Tworzone publicznie, z codebase'em, który społeczność może śledzić.",
       "builtForDevelopers": "Stworzone dla developerów",
-      "rustTauriSvelteAndLibobsForm": "Rust, Tauri, Svelte i libobs tworzą fundament projektu.",
+      "rustGpuiAndLibobsForm": "Rust, GPUI i libobs tworzą fundament projektu.",
       "theRevoIdea": "IDEA REVO",
       "yourStreamShouldBeInfrastructureYou": "„Twój stream powinien być infrastrukturą, którą kontrolujesz — nie usługą, którą wynajmujesz.”",
       "builtOnLibobsTodayBuildingIts": "Dziś oparte na libobs. Jutro budujące własny core w Rust. Celem jest desktopowy stack, który pozostaje blisko użytkownika i z czasem staje się coraz bardziej natywny."
@@ -480,6 +514,8 @@ export const productContent: Record<Language, SiteContent> = {
       "theExperienceOfAModernStudio": "Doświadczenie nowoczesnego studia.",
       "yourObsConceptsAndEcosystemWith": "Twoje koncepcje i ekosystem OBS — z nowoczesnym doświadczeniem desktopowym i planem przejścia do architektury natywnej dla Rust.",
       "capability": "Możliwość",
+      "operatingSystems": "Systemy operacyjne",
+      "yes": "Tak",
       "interface": "Interfejs",
       "classic": "Klasyczny",
       "creatorFocused": "Skupiony na twórcach",
@@ -498,8 +534,8 @@ export const productContent: Record<Language, SiteContent> = {
       "benchmarkInProgress": "Benchmark w przygotowaniu",
       "architecture": "Architektura",
       "coreDirection": "Kierunek rozwoju core",
-      "established": "Nakierowany",
-      "established2": "Nakierowany",
+      "established": "Ugruntowany",
+      "established2": "Ugruntowany",
       "rustNativeRoadmap": "Plan rozwoju w kierunku natywnego Rusta",
       "architectureAndPerformanceComparisonsShouldBe": " Porównania architektury i wydajności należy traktować jako twierdzenia wymagające weryfikacji testami funkcja po funkcji oraz powtarzalnymi benchmarkami.\n  ",
       "notAnObsKiller": "TO NIE JEST „OBS KILLER”.",
@@ -515,32 +551,45 @@ export const productContent: Record<Language, SiteContent> = {
     "roadmap": {
       "roadmap": "Plan rozwoju",
       "whatSNext": "Co dalej.",
-      "milestonesStayVisibleButTheyCome": "Kamienie milowe pozostają widoczne — ale pojawiają się dopiero po poznaniu produktu i zrozumieniu, dlaczego powstaje.",
+      "milestonesStayVisibleButTheyCome": "Co już działa, co kończymy i dokąd zmierza RevoStream.",
+      "done": "Gotowe",
       "inProgress": "W trakcie",
-      "nativeCapturePipelineStreamOutputAnd": "Natywny pipeline przechwytywania, wyjście streamu i renderowanie scen.",
-      "q3ProductionLayer": "Q3 — WARSTWA PRODUKCYJNA",
       "planned": "Planowane",
-      "scenesSourcesTransitions": "Sceny i Źródła · Przejścia",
-      "dynamicSceneSwitchingOverlaysAndProduction": "Dynamiczne przełączanie scen, nakładki i sterowanie produkcją.",
-      "planned2": "Planowane",
-      "stableDesktopBuildsAndPlatformSpecific": "Stabilne wersje desktopowe i integracje specyficzne dla platform."
+      "coreName": "Natywny core",
+      "coreTags": "GPUI · revo-engine · libobs",
+      "coreText": "Natywny interfejs w Rust i osobny proces silnika do przechwytywania, nagrywania i streamowania.",
+      "productionName": "Narzędzia produkcyjne",
+      "productionTags": "Sceny · Przejścia · Motywy · Szablony",
+      "productionText": "Sceny i źródła, własne przejścia, mikser audio, Graphic Planner, skróty, motywy i szablony.",
+      "releaseName": "Wersja 0.5",
+      "releaseTags": "Linux · Windows",
+      "releaseText": "Kończymy przejście na GPUI: usuwamy resztę starego kodu Tauri i sprawdzamy pakiety na czystych systemach.",
+      "macosName": "Stabilny macOS",
+      "macosTags": "Beta → Stabilna",
+      "macosText": "Od wersji beta do stabilnego wsparcia, sprawdzonego na prawdziwych komputerach Mac.",
+      "pluginsName": "Więcej pluginów",
+      "pluginsTags": "Pluginy",
+      "pluginsText": "Szerszy wybór pluginów, które rozszerzają możliwości Twojego studia.",
+      "automationName": "Automatyzacja",
+      "automationTags": "Transmisje · Nagrania",
+      "automationText": "Więcej narzędzi wspomagających automatyzację transmisji i nagrywania."
     },
     "history": {
       "history": "Historia",
       "builtThroughIteration": "Budowane iteracyjnie.",
-      "revostreamDidnTStartWithA": "RevoStream nie zaczyna\u0142 z idealnym stackiem. Ewoluowa\u0142, rozw\u0105zywa\u0142 problemy, kt\u00f3re naprawd\u0119 mia\u0142y znaczenie.",
-      "firstStepCCore": "Pierwszy krok \u2014 core w C++",
-      "buildOnCCodePracticalAt": "Budowa na kodzie C++. Praktyczne rozw\u0105zanie na tamten moment, ale trudne w d\u0142ugoterminowym utrzymaniu i rozwijaniu.",
-      "secondStepStreamlabsObsStudioNode": "Drugi krok \u2014 Streamlabs / OBS Studio Node",
-      "exploredANodeBasedDirectionTied": "Eksploracja kierunku opartego na Node, zwi\u0105zanego ze starszymi wersjami i ograniczonym wsparciem platform.",
-      "thirdStepLibobsRevoLibRust": "Trzeci krok \u2014 libobs \u2192 revo-lib \u2192 Rust",
-      "useLibobsTodayWhileBuildingRevo": "Dzi\u015b korzystamy z libobs, buduj\u0105c jednocze\u015bnie revo-lib jako drog\u0119 do natywnego core'a w Rust i d\u0142ugoterminowej kontroli cross-platform."
+      "revostreamDidnTStartWithA": "RevoStream nie zaczynał z idealnym stackiem. Ewoluował, rozwiązując problemy, które naprawdę miały znaczenie.",
+      "firstStepCCore": "Pierwszy krok — core w C++",
+      "buildOnCCodePracticalAt": "Budowa na kodzie C++. Praktyczne rozwiązanie na tamten moment, ale trudne w długoterminowym utrzymaniu i rozwijaniu.",
+      "secondStepStreamlabsObsStudioNode": "Drugi krok — Streamlabs / OBS Studio Node",
+      "exploredANodeBasedDirectionTied": "Eksploracja kierunku opartego na Node, związanego ze starszymi wersjami i ograniczonym wsparciem platform.",
+      "thirdStepLibobsRevoLibRust": "Trzeci krok — libobs → revo-lib → Rust",
+      "useLibobsTodayWhileBuildingRevo": "Dziś korzystamy z libobs, budując jednocześnie revo-lib jako drogę do natywnego core'a w Rust i długoterminowej kontroli cross-platform."
     },
     "sponsors": {
       "sponsors": "Sponsorzy",
-      "shortInfo": "RevoStream to projekt open-source stworzony, by wspiera\u0107 streamer\u00f3w i zespo\u0142y produkcji na \u017cywo. Twoje wsparcie pomaga nam rozwija\u0107 aplikacj\u0119, dodawa\u0107 nowe funkcje i budowa\u0107 lepsze do\u015bwiadczenie streamingowe dla wszystkich.",
+      "shortInfo": "RevoStream to projekt open-source stworzony, by wspierać streamerów i zespoły produkcji na żywo. Twoje wsparcie pomaga nam rozwijać aplikację, dodawać nowe funkcje i budować lepsze doświadczenie streamingowe dla wszystkich.",
       "partners": "Partnerzy",
-      "mainPartner": "Partner G\u0142\u00f3wny",
+      "mainPartner": "Partner Główny",
       "itvt": "iTVT"
     }
 }

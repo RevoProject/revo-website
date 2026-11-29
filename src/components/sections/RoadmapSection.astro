@@ -1,13 +1,22 @@
 ---
-import type { SiteContent } from "../lib/product-content";
+import type { SiteContent } from "../../lib/product-content";
 interface Props { content: SiteContent["roadmap"]; }
 const { content } = Astro.props;
+const items = [
+  { name: content.coreName, tags: content.coreTags, text: content.coreText, state: "done" },
+  { name: content.productionName, tags: content.productionTags, text: content.productionText, state: "done" },
+  { name: content.releaseName, tags: content.releaseTags, text: content.releaseText, state: "now" },
+  { name: content.macosName, tags: content.macosTags, text: content.macosText, state: "planned" },
+  { name: content.pluginsName, tags: content.pluginsTags, text: content.pluginsText, state: "planned" },
+  { name: content.automationName, tags: content.automationTags, text: content.automationText, state: "planned" },
+];
+const states: Record<string, string> = { done: content.done, now: content.inProgress, planned: content.planned };
 ---
 <section class="section" id="roadmap">
 <div class="sectionhead"><div class="kicker">{content.roadmap}</div><h2>{content.whatSNext}</h2><p>{content.milestonesStayVisibleButTheyCome}</p></div>
 <div class="timeline">
-<div class="timeline-item"><div class="timeline-head"><h3>Q2 — STREAMING CORE</h3><span class="status-badge">{content.inProgress}</span></div><div class="timeline-content"><p class="road-tags">RTMP · SRT · WebRTC</p><p>{content.nativeCapturePipelineStreamOutputAnd}</p></div></div>
-<div class="timeline-item"><div class="timeline-head"><h3>{content.q3ProductionLayer}</h3><span class="status-badge">{content.planned}</span></div><div class="timeline-content"><p class="road-tags">{content.scenesSourcesTransitions}</p><p>{content.dynamicSceneSwitchingOverlaysAndProduction}</p></div></div>
-<div class="timeline-item"><div class="timeline-head"><h3>Q4 — CROSS-PLATFORM</h3><span class="status-badge">{content.planned2}</span></div><div class="timeline-content"><p class="road-tags">Linux · Windows · macOS</p><p>{content.stableDesktopBuildsAndPlatformSpecific}</p></div></div>
+{items.map((item) => (
+  <div class="timeline-item"><div class="timeline-head"><h3>{item.name}</h3><span class={`status-badge is-${item.state}`}>{states[item.state]}</span></div><div class="timeline-content"><p class="road-tags">{item.tags}</p><p>{item.text}</p></div></div>
+))}
 </div>
 </section>

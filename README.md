@@ -1,5 +1,5 @@
 # RevoStream Website
-Official website built on Vite
+Official website built on Astro
 
 Quick commands
 
@@ -9,7 +9,7 @@ Quick commands
 pnpm install
 ```
 
-- Dev (Vite):
+- Dev:
 
 ```bash
 pnpm run dev

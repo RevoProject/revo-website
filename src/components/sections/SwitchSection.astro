@@ -1,7 +1,19 @@
 ---
-import type { SiteContent } from "../lib/product-content";
+import "../../styles/switch-table.css";
+import type { SiteContent } from "../../lib/product-content";
 interface Props { content: SiteContent["switch"]; }
 const { content } = Astro.props;
+// Icon paths on a 24 x 24 grid, drawn with the current color.
+const rows = [
+  { name: content.businessModel, old: content.platformServiceDependencies, now: "Open source", color: "#4bd58b", icon: "M4 8h16v11H4zM9 8V5h6v3M4 13h16" },
+  { name: "Workflow", old: content.ecosystemControlled, now: content.yourStack, color: "#5b9bff", icon: "M4 4h6v6H4zM14 14h6v6h-6zM10 7h7v7" },
+  { name: content.architecture, old: "Cloud / platform-first", now: "Desktop-first", color: "#9a8bff", icon: "M3 5h18v11H3zM8 20h8M12 16v4" },
+  { name: content.extensibility, old: content.platformDefined, now: content.openAndExtensible, color: "#ff8ad1", icon: "M9 7V3m6 4V3M7 7h10v3a5 5 0 0 1-10 0zM12 15v6" },
+  { name: "Core", old: content.vendorControlled, now: content.libobsTodayRustCoreNext, color: "#ff9d5c", icon: "M7 7h10v10H7zM10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4" },
+  { name: content.protocols, old: content.platformIntegrations, now: content.openProtocols, color: "#39cfe0", icon: "M12 12v9M8.5 15.5a5 5 0 1 1 7 0M5.6 18.4a9 9 0 1 1 12.8 0" },
+  { name: content.development, old: content.productRoadmap, now: content.openDevelopment, color: "#ffd24a", icon: "m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" },
+  { name: content.platforms, old: content.platformSpecificConstraints, now: "Linux · Windows · macOS", color: "#7fd0ff", icon: "m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" },
+];
 ---
 <section class="section switch-section" id="why-switch">
   <div class="sectionhead">
@@ -15,19 +27,18 @@ const { content } = Astro.props;
       <thead>
         <tr>
           <th></th>
-          <th>{content.closedPlatformFirst}</th>
-          <th class="revo-col">RevoStream</th>
+          <th class="old-col"><span class="cell"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{content.closedPlatformFirst}</span></span></th>
+          <th class="revo-col"><span class="cell"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M7 7h15.5C30.5 7 35 11.2 35 17.3c0 5-3.1 8.5-8.1 9.5L35 33H25.8l-7.3-8.1H14V33H7V7Zm7 6v5.9h7.7c2.5 0 4-1.1 4-3s-1.5-2.9-4-2.9H14Z"/></svg><span>RevoStream</span></span></th>
         </tr>
       </thead>
       <tbody>
-        <tr><th>{content.businessModel}</th><td>{content.platformServiceDependencies}</td><td class="revo-col"><strong>Open source</strong></td></tr>
-        <tr><th>Workflow</th><td>{content.ecosystemControlled}</td><td class="revo-col"><strong>{content.yourStack}</strong></td></tr>
-        <tr><th>{content.architecture}</th><td>Cloud / platform-first</td><td class="revo-col"><strong>Desktop-first</strong></td></tr>
-        <tr><th>{content.extensibility}</th><td>{content.platformDefined}</td><td class="revo-col"><strong>{content.openAndExtensible}</strong></td></tr>
-        <tr><th>Core</th><td>{content.vendorControlled}</td><td class="revo-col"><strong>{content.libobsTodayRustCoreNext}</strong></td></tr>
-        <tr><th>{content.protocols}</th><td>{content.platformIntegrations}</td><td class="revo-col"><strong>{content.openProtocols}</strong></td></tr>
-        <tr><th>{content.development}</th><td>{content.productRoadmap}</td><td class="revo-col"><strong>{content.openDevelopment}</strong></td></tr>
-        <tr><th>{content.platforms}</th><td>{content.platformSpecificConstraints}</td><td class="revo-col"><strong>Linux · Windows · macOS</strong></td></tr>
+        {rows.map((row) => (
+          <tr style={`--row:${row.color}`}>
+            <th scope="row"><span class="cell"><span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d={row.icon}/></svg></span><span>{row.name}</span></span></th>
+            <td class="old-col" data-col={content.closedPlatformFirst}><span class="cell"><span class="mark no"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="m6 6 12 12M18 6 6 18"/></svg></span><span>{row.old}</span></span></td>
+            <td class="revo-col" data-col="RevoStream"><span class="cell"><span class="mark yes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><strong>{row.now}</strong></span></td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
