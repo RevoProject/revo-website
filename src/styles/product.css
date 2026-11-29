@@ -637,3 +637,9 @@ html.light .eyebrow{background:#e9f0fe!important;border-color:#c3d5fa!important}
 .platform .tag.beta{color:#ffd24a!important;border-color:#6b5312!important;background:#2a2108!important}
 html.light .platform .tag.stable{color:#14683a!important;border-color:#a9dcbf!important;background:#e8f8ee!important}
 html.light .platform .tag.beta{color:#7a5600!important;border-color:#ecd07a!important;background:#fff5d3!important}
+
+/* Language button: the arrow turns while the menu is open. */
+.navtools .lang{display:flex;align-items:center;justify-content:center;gap:5px}
+.navtools .lang .lang-arrow{width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important;max-width:15px!important;max-height:15px!important;flex:0 0 15px!important;transition:transform .18s ease}
+.lang[aria-expanded=true] .lang-arrow{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lang-arrow{transition:none}}
