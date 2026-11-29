@@ -6,8 +6,8 @@
   html.has-page-bar{scrollbar-width:none}
   html.has-page-bar::-webkit-scrollbar{display:none}
   .has-page-bar .page-bar{display:block;position:fixed;z-index:1001;top:0;right:0;bottom:0;width:16px;touch-action:none}
-  .page-bar:before{content:"";position:absolute;inset:6px 7px;border-radius:2px;background:#16283e}
-  .page-bar i{position:absolute;top:6px;right:4px;width:8px;border-radius:4px;background:linear-gradient(#6fb3ff,#2f66e8 55%,#554cff);box-shadow:0 0 14px rgba(64,124,255,.4);transform-origin:50% 0;will-change:transform}
+  .page-bar:before{content:"";position:absolute;inset:6px 7px 6px auto;width:2px;border-radius:2px;background:#16283e}
+  .page-bar i{position:absolute;top:6px;right:5.5px;width:5px;border-radius:3px;background:linear-gradient(#6fb3ff,#2f66e8 55%,#554cff);box-shadow:0 0 14px rgba(64,124,255,.4);transform-origin:50% 0;will-change:transform}
   .page-bar:hover i,.page-bar.is-held i{box-shadow:0 0 20px rgba(96,150,255,.75);filter:brightness(1.15)}
   html.light .page-bar:before{background:#d3deee}
   html.page-bar-held{user-select:none}
@@ -30,7 +30,7 @@
     const queue = () => { frame ||= requestAnimationFrame(place); };
     const measure = () => {
       const track = innerHeight - 2 * EDGE;
-      const height = Math.max(44, track * innerHeight / page.scrollHeight);
+      const height = Math.max(28, track * innerHeight / page.scrollHeight / 2);
       range = page.scrollHeight - innerHeight;
       room = track - height;
       thumb.style.height = `${height}px`;
