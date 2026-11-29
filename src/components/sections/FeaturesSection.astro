@@ -1,7 +1,7 @@
 ---
-import type { SiteContent } from "../lib/product-content";
-import FitScale from "./FitScale.astro";
-import StudioMockup from "./StudioMockup.astro";
+import type { SiteContent } from "../../lib/product-content";
+import FitScale from "../FitScale.astro";
+import StudioMockup from "../StudioMockup.astro";
 interface Props { content: SiteContent["features"]; demo: SiteContent["demo"]; }
 const { content, demo } = Astro.props;
 ---
@@ -22,6 +22,6 @@ const { content, demo } = Astro.props;
 <div class="tour-marks" aria-hidden="true"></div>
 </section>
 <script>
-  import { setup } from "../studio/tour";
+  import { setup } from "../../studio/tour";
   setup();
 </script>

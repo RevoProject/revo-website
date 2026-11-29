@@ -1,13 +1,13 @@
 ---
-import type { SiteContent } from "../lib/product-content";
-import HeroFrame from "./HeroFrame.astro";
+import type { SiteContent } from "../../lib/product-content";
+import HeroFrame from "../HeroFrame.astro";
 interface Props { content: SiteContent["hero"]; }
 const { content } = Astro.props;
 ---
 <section class="hero">
 <div class="hero-copy">
 <div class="eyebrow"><b>●</b> OPEN SOURCE <span>|</span> LIVE PRODUCTION <span>|</span> RUST</div>
-<h1>STREAM<br><span class="grad">{content.withoutLimits}</span></h1>
+<h1>{content.stream}<br><span class="grad">{content.withoutLimits}</span></h1>
 <p class="lead">{content.theOpenSourceAlternativeToClosed}</p>
 </div>
 <HeroFrame />

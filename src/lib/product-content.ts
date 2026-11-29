@@ -8,6 +8,7 @@ export interface SiteContent {
     history: string;
   };
   hero: {
+    stream: string;
     withoutLimits: string;
     theOpenSourceAlternativeToClosed: string;
     downloadForLinux: string;
@@ -188,6 +189,13 @@ export interface SiteContent {
     thirdStepLibobsRevoLibRust: string;
     useLibobsTodayWhileBuildingRevo: string;
   };
+  sponsors: {
+    sponsors: string;
+    shortInfo: string;
+    partners: string;
+    mainPartner: string;
+    itvt: string;
+  };
 }
 
 export const productContent: Record<Language, SiteContent> = {
@@ -199,6 +207,7 @@ export const productContent: Record<Language, SiteContent> = {
       "history": "History"
     },
     "hero": {
+      "stream": "STREAM",
       "withoutLimits": "WITHOUT LIMITS",
       "theOpenSourceAlternativeToClosed": "The open-source alternative to closed streaming studios.",
       "downloadForLinux": " Download for Linux ",
@@ -378,6 +387,13 @@ export const productContent: Record<Language, SiteContent> = {
       "exploredANodeBasedDirectionTied": "Explored a Node-based direction tied to older versions and limited platform support.",
       "thirdStepLibobsRevoLibRust": "Third step — libobs → revo-lib → Rust",
       "useLibobsTodayWhileBuildingRevo": "Use libobs today while building revo-lib as the path toward a Rust-native core and long-term cross-platform control."
+    },
+    "sponsors": {
+      "sponsors": "Sponsors",
+      "shortInfo": "RevoStream is an open-source project built to empower streamers and live production teams. Your support helps us improve the application, develop new features, and build a better streaming experience for everyone.",
+      "partners": "Partners",
+      "mainPartner": "Main Partner",
+      "itvt": "iTVT"
     }
   },
   "pl": {
@@ -388,6 +404,7 @@ export const productContent: Record<Language, SiteContent> = {
       "history": "Historia"
     },
     "hero": {
+      "stream": "STREAMUJ",
       "withoutLimits": "BEZ OGRANICZEŃ",
       "theOpenSourceAlternativeToClosed": "Otwarta alternatywa dla zamkniętych studiów streamingowych.",
       "downloadForLinux": " Pobierz dla Linux ",
@@ -567,6 +584,13 @@ export const productContent: Record<Language, SiteContent> = {
       "exploredANodeBasedDirectionTied": "Eksploracja kierunku opartego na Node, związanego ze starszymi wersjami i ograniczonym wsparciem platform.",
       "thirdStepLibobsRevoLibRust": "Trzeci krok — libobs → revo-lib → Rust",
       "useLibobsTodayWhileBuildingRevo": "Dziś korzystamy z libobs, budując jednocześnie revo-lib jako drogę do natywnego core'a w Rust i długoterminowej kontroli cross-platform."
+    },
+    "sponsors": {
+      "sponsors": "Sponsorzy",
+      "shortInfo": "RevoStream to projekt open-source stworzony, by wspierać streamerów i zespoły produkcji na żywo. Twoje wsparcie pomaga nam rozwijać aplikację, dodawać nowe funkcje i budować lepsze doświadczenie streamingowe dla wszystkich.",
+      "partners": "Partnerzy",
+      "mainPartner": "Partner Główny",
+      "itvt": "iTVT"
     }
-  }
+}
 };
