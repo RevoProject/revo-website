@@ -73,7 +73,7 @@ export interface SiteContent {
     openByDesign: string;
     builtInPublicWithACodebase: string;
     builtForDevelopers: string;
-    rustTauriSvelteAndLibobsForm: string;
+    rustGpuiAndLibobsForm: string;
     theRevoIdea: string;
     yourStreamShouldBeInfrastructureYou: string;
     builtOnLibobsTodayBuildingIts: string;
@@ -249,7 +249,7 @@ export const productContent: Record<Language, SiteContent> = {
       "openByDesign": "Open by design",
       "builtInPublicWithACodebase": "Built in public with a codebase the community can follow.",
       "builtForDevelopers": "Built for developers",
-      "rustTauriSvelteAndLibobsForm": "Rust, Tauri, Svelte and libobs form the foundation.",
+      "rustGpuiAndLibobsForm": "Rust, GPUI and libobs form the foundation.",
       "theRevoIdea": "THE REVO IDEA",
       "yourStreamShouldBeInfrastructureYou": "“Your stream should be infrastructure you control — not a service you rent.”",
       "builtOnLibobsTodayBuildingIts": "Built on libobs today. Building its own Rust core for tomorrow. The goal is a desktop stack that stays close to the user and becomes increasingly native over time."
@@ -423,7 +423,7 @@ export const productContent: Record<Language, SiteContent> = {
       "openByDesign": "Otwarte z założenia",
       "builtInPublicWithACodebase": "Tworzone publicznie, z codebase'em, który społeczność może śledzić.",
       "builtForDevelopers": "Stworzone dla developerów",
-      "rustTauriSvelteAndLibobsForm": "Rust, Tauri, Svelte i libobs tworzą fundament projektu.",
+      "rustGpuiAndLibobsForm": "Rust, GPUI i libobs tworzą fundament projektu.",
       "theRevoIdea": "IDEA REVO",
       "yourStreamShouldBeInfrastructureYou": "„Twój stream powinien być infrastrukturą, którą kontrolujesz — nie usługą, którą wynajmujesz.”",
       "builtOnLibobsTodayBuildingIts": "Dziś oparte na libobs. Jutro budujące własny core w Rust. Celem jest desktopowy stack, który pozostaje blisko użytkownika i z czasem staje się coraz bardziej natywny."
