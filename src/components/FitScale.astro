@@ -1,0 +1,14 @@
+---
+// Scales a fixed-size drawing to its box where CSS cannot divide lengths (Firefox).
+// Inline and right behind the element, so the first paint is already right.
+interface Props { target: string; variable: string; width: number; }
+const { target, variable, width } = Astro.props;
+---
+<script is:inline define:vars={{ target, variable, width }}>
+  if (!CSS.supports('transform', 'scale(tan(atan2(100cqw,1280px)))')) {
+    const box = document.querySelector(target);
+    const fit = () => box.style.setProperty(variable, String(box.clientWidth / width));
+    fit();
+    new ResizeObserver(fit).observe(box);
+  }
+</script>

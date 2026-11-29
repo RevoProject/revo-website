@@ -4,7 +4,7 @@
 .hf:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150%;aspect-ratio:1;background:conic-gradient(transparent 0 62%,#2f66e8 80%,#8fc2ff 90%,#554cff 96%,transparent);transform:translate(-50%,-50%);animation:hf-turn 7s linear infinite}
 .hf-inner{padding:8px;border-radius:22px;background:#080f1a}
 .hf-screen{position:relative;aspect-ratio:600/338;overflow:hidden;border-radius:15px;background:#000;container-type:inline-size}
-.hf-fit{position:absolute;left:0;top:0;width:600px;height:338px;transform-origin:0 0;transform:scale(tan(atan2(100cqw,600px)));font:400 13px/1.62 "Revo UI",Ubuntu,system-ui,sans-serif}
+.hf-fit{position:absolute;left:0;top:0;width:600px;height:338px;transform-origin:0 0;transform:scale(var(--hf-fit,tan(atan2(100cqw,600px))));font:400 13px/1.62 "Revo UI",Ubuntu,system-ui,sans-serif}
 .hf-fit b{font-weight:500}
 .hf-scene{position:absolute;inset:0;overflow:hidden}
 .hf-1{animation:hf-slide 15s infinite}

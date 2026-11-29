@@ -1,5 +1,6 @@
 ---
 import type { SiteContent } from "../lib/product-content";
+import FitScale from "./FitScale.astro";
 import StudioMockup from "./StudioMockup.astro";
 interface Props { content: SiteContent["features"]; demo: SiteContent["demo"]; }
 const { content, demo } = Astro.props;
@@ -15,7 +16,7 @@ const { content, demo } = Astro.props;
 <button type="button" class="card rs-tab" data-step="open"><span class="cardicon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c.5-4 2.4-6 6-6s5.5 2 6 6M16 5.5a3 3 0 0 1 0 5.7M18 14c2 .6 3.1 2.2 3.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Open Source</h3><p>{content.builtWithAndForTheCommunity}</p></button>
 </div>
 </div>
-<div class="tour-stage"><div class="demo-wrap"><StudioMockup label={demo.mockupLabel} /><div class="tour-note"><strong>{demo.tryIt}</strong><span>{demo.revostreamControlCenter}</span></div></div></div>
+<div class="tour-stage"><div class="demo-wrap"><StudioMockup label={demo.mockupLabel} /><FitScale target="[data-studio]" variable="--rs-fit" width={1280} /><div class="tour-note"><strong>{demo.tryIt}</strong><span>{demo.revostreamControlCenter}</span></div></div></div>
 <a class="tour-skip" href="#capabilities">{demo.skip}</a>
 </div>
 <div class="tour-marks" aria-hidden="true"></div>

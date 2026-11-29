@@ -333,11 +333,6 @@ export function mount(root: HTMLElement) {
     }
   }).observe(root);
 
-  // Browsers that cannot divide lengths in CSS.
-  if (!CSS.supports('transform', 'scale(tan(atan2(100cqw,1280px)))')) {
-    new ResizeObserver(([entry]) => root.style.setProperty('--rs-fit', String(entry.contentRect.width / 1280))).observe(root);
-  }
-
   let cycle = 0;
   const reset = () => {
     clearInterval(cycle);
