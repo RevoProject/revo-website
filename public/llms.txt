@@ -1,23 +1,41 @@
 # RevoStream
 
-> Open-source control center for modern streaming workflows. Supports RTMP, SRT, and WebRTC with scene management, a plugin system, and cross-platform bindings. Built by iTVT Poland Group as a sub-brand.
+> Open-source control center for streaming and recording. A native desktop application written in Rust with a GPUI interface, powered by libobs. Built by iTVT Poland Group as a sub-brand.
 
-RevoStream is composed of two main products:
-- **RevoStream** — the streaming control center desktop application (core engine, scene management, plugin system)
-- **revo-lib** — low-level Rust library with media processing, FFI bindings, and performance tools
+RevoStream is made of two main projects:
+- **RevoStream**: the desktop application (scenes, sources, audio mixer, transitions, plugins, themes, templates, streaming, and recording)
+- **revo-lib**: the Rust library RevoStream uses to work with libobs
 
-The project is under active development (v0.1.0 Alpha). The streaming core engine is in progress; scene management and plugin system are planned. The application is built with Tauri (Rust + Svelte webview) and targets Linux natively with experimental Windows and macOS support via an OBS bootstrapper.
+The current development version is 0.5.0-pre3. The project moved its interface from Tauri and Svelte to GPUI; the application has no webview. The old Tauri code stays in the repository only as a frozen reference until the final cutover, and is not compiled.
+
+- **Platforms:** Linux (stable), Windows (stable), macOS (beta)
+- **License:** AGPL-3.0-only
+- **Protocols:** RTMP, RTMPS, SRT, RIST, WHIP, WebRTC. Official Kick support.
 
 ## Architecture
 
-The RevoStream stack is organized in layers:
+The application runs as two processes:
 
-- **revo-lib** — Safe Rust wrapper around libobs-rs/libobs-wrapper. Provides `ObsContext` (runtime init), `StreamingOutput` (RTMP/SRT/WebRTC), `RecordingOutput` (local recording), and a trait-based polymorphic output system. No manual bindgen; uses pre-built production-grade OBS FFI bindings.
-- **src-tauri** — Tauri Rust backend bridging revo-lib to the webview frontend.
-- **src** — Svelte 5 frontend (70% of codebase). Scene/source management UI, streaming controls, theme system, graphic planner utility windows.
-- **OBS runtime** — Bundled via bootstrapper on Windows/macOS; native on Linux.
+- **GPUI interface** (`crates/revo-gpui`): native Rust user interface. Contains no libobs code.
+- **revo-engine** (`crates/revo-backend`): the process that owns libobs and does the capture, recording, and streaming.
+- **Shared core** (`crates/revo-core`): typed models, settings, planner geometry, messages, and transport used by both.
+- **revo-lib**: Rust layer over libobs used by the engine.
 
-Supported streaming protocols: RTMP, RTMPS, SRT, RIST, WHIP, WebRTC. Official Kick integration.
+The processes exchange typed, length-prefixed JSON messages over a local socket (Linux, macOS) or loopback TCP (Windows). Preview frames travel as raw BGRA, and only the newest one is kept.
+
+## Features
+
+- Scenes and sources with filters, a studio mode, and undo history
+- Audio Mixer, Transitions (including custom ones), and Graphic Planner
+- OBS plugins, which can be turned on and off
+- Themes (`.revotheme`) and templates of scenes or sources (`.revotemplate`, with an optional password)
+- Preview, Debug Console, and Browser Interaction windows
+
+## Packages
+
+- **Linux:** tar.gz, .run, DEB, RPM, AppImage
+- **Windows:** ZIP, NSIS setup, MSI
+- **macOS:** .app, DMG
 
 ## iTVT Poland Group
 
@@ -32,32 +50,21 @@ RevoStream is developed under the iTVT Poland Group organization. iTVT Poland Gr
 
 Social channels: [YouTube](https://youtube.com/@itvt_pl), [Instagram](https://instagram.com/itvt_poland), [TikTok](https://tiktok.com/@itvt_poland), [GitHub](https://github.com/open-itvt)
 
-## Milestones
-
-- **Q1 2026 (Added):** Core streaming engine implementation — RTMP, SRT, WebRTC support via revo-lib, basic OBS runtime integration, Tauri desktop shell, initial Svelte UI
-- **Q2 2026 (Future):** Web interface and control panel — browser-based remote control, REST API for stream management, web dashboard with real-time telemetry
-- **Q3 2026 (Future):** Multi-platform integration — Windows and macOS full support, Android/iOS streaming companion apps, browser extension for one-click streaming
-- **Q4 2026 (Future):** Beta release and community testing — public beta program, plugin SDK documentation, community theme marketplace, performance benchmarks
-
 ## Roadmap
 
-### RevoStream
-- **Streaming Core (In Progress):** RTMP, SRT, WebRTC protocol support, OBS runtime lifecycle management, multi-profile streaming configurations, hardware encoding (NVENC, VAAPI, VideoToolbox)
-- **Scene Management (Future):** Dynamic scene switching with transitions, overlay compositing (text, images, web widgets), audio mixer with per-source volume and filters, source cloning and grouping
-- **Plugin System (Future):** Extensible architecture with WASM-based plugins, plugin SDK in Rust and JavaScript, community plugin registry, hot-reload development workflow
+- **Q2, streaming core (in progress):** native capture pipeline, stream output, and scene rendering
+- **Q3, production layer (planned):** dynamic scene switching, overlays, and production controls
+- **Q4, cross-platform (planned):** stable desktop builds and platform-specific integrations
 
-### revo-lib
-- **Media Processing (In Progress):** Low-level video/audio codec wrappers, frame buffer management, format conversion pipeline, hardware acceleration abstraction layer
-- **FFI Bindings (Future):** Official bindings for Python, C, C++, and Node.js, cross-compilation toolchain for all target platforms, automated binding generation from Rust API surface
-- **Performance Tools (Future):** Benchmarking harness, profile-guided optimization (PGO) builds, memory usage analysis tools, streaming latency measurement suite
+Open tasks of the move to GPUI: removing the old Tauri and Svelte code, the embedded browser dock, the tray icon on Windows and macOS, global shortcuts on Wayland, Windows, and macOS, and checks on real macOS hardware.
 
 ## Docs
 
-- [README](README.md): Project overview and setup instructions
+- [README](https://github.com/revoproject/revo-stream/blob/main/README.md): Project overview and setup instructions
 - [Source code](https://github.com/revoproject/revo-stream): RevoStream GitHub repository
 - [Website source](https://github.com/revoproject/revo-website): Website repository
-- [revo-lib](https://github.com/revoproject/revo-lib): Low-level Rust library source
-- [Releases](https://github.com/revoproject/revo-stream/releases): Download alpha builds
+- [revo-lib](https://github.com/revoproject/revo-lib): Rust library source
+- [Releases](https://github.com/revoproject/revo-stream/releases): Downloads
 
 ## Related Projects
 
