@@ -117,6 +117,7 @@ export interface SiteContent {
     theExperienceOfAModernStudio: string;
     yourObsConceptsAndEcosystemWith: string;
     capability: string;
+    yes: string;
     interface: string;
     classic: string;
     creatorFocused: string;
@@ -293,6 +294,7 @@ export const productContent: Record<Language, SiteContent> = {
       "theExperienceOfAModernStudio": "The experience of a modern studio.",
       "yourObsConceptsAndEcosystemWith": "Your OBS concepts and ecosystem — with a modern desktop experience and a roadmap toward a Rust-native architecture.",
       "capability": "Capability",
+      "yes": "Yes",
       "interface": "Interface",
       "classic": "Classic",
       "creatorFocused": "Creator-focused",
@@ -467,6 +469,7 @@ export const productContent: Record<Language, SiteContent> = {
       "theExperienceOfAModernStudio": "Doświadczenie nowoczesnego studia.",
       "yourObsConceptsAndEcosystemWith": "Twoje koncepcje i ekosystem OBS — z nowoczesnym doświadczeniem desktopowym i planem przejścia do architektury natywnej dla Rust.",
       "capability": "Możliwość",
+      "yes": "Tak",
       "interface": "Interfejs",
       "classic": "Klasyczny",
       "creatorFocused": "Skupiony na twórcach",
@@ -485,8 +488,8 @@ export const productContent: Record<Language, SiteContent> = {
       "benchmarkInProgress": "Benchmark w przygotowaniu",
       "architecture": "Architektura",
       "coreDirection": "Kierunek rozwoju core",
-      "established": "Nakierowany",
-      "established2": "Nakierowany",
+      "established": "Ugruntowany",
+      "established2": "Ugruntowany",
       "rustNativeRoadmap": "Plan rozwoju w kierunku natywnego Rusta",
       "architectureAndPerformanceComparisonsShouldBe": " Porównania architektury i wydajności należy traktować jako twierdzenia wymagające weryfikacji testami funkcja po funkcji oraz powtarzalnymi benchmarkami.\n  ",
       "notAnObsKiller": "TO NIE JEST „OBS KILLER”.",

@@ -196,18 +196,6 @@ nav{margin-top:12px;height:72px;border:1px solid #182a40;border-radius:22px;back
 @media(max-width:650px){
   .product-compare{padding-top:20px}
   .compare-table-wrap{overflow:hidden;border-radius:20px}
-  .compare-table{display:block;width:100%}
-  .compare-table thead{display:none}
-  .compare-table tbody{display:block}
-  .compare-table tr{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"label label" "obs revo";border-bottom:1px solid #15283d}
-  .compare-table tr:last-child{border-bottom:0}
-  .compare-table tbody th{grid-area:label;padding:14px 15px 7px;background:#0a1422;border:0;color:#8295ab;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
-  .compare-table tbody td{padding:12px 15px 15px;border:0;min-width:0;font-size:10px;overflow-wrap:anywhere}
-  .compare-table tbody td:nth-of-type(1){grid-area:obs;border-right:1px solid #182d44}
-  .compare-table tbody td:nth-of-type(2){display:none}
-  .compare-table tbody td:nth-of-type(3){grid-area:revo;background:rgba(45,94,172,.055)}
-  .compare-table tbody td:nth-of-type(1):before{content:"OBS / STREAMLABS";display:block;color:#53677f;font-size:7px;font-weight:700;letter-spacing:.09em;margin-bottom:6px}
-  .compare-table tbody td:nth-of-type(3):before{content:"REVOSTREAM";display:block;color:#5f91ff;font-size:7px;font-weight:700;letter-spacing:.09em;margin-bottom:6px}
 }
 
 
@@ -313,12 +301,6 @@ html,body{max-width:100%;overflow-x:clip}
   font-size:12px!important;
   letter-spacing:.08em!important;
   font-weight:700!important;
-}
-@media(max-width:650px){
-  .compare-table tbody td:nth-of-type(1):before,
-  .compare-table tbody td:nth-of-type(3):before{
-    font-size:8px!important;
-  }
 }
 
 

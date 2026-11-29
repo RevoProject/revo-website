@@ -1,0 +1,41 @@
+/* Same colors as before; larger text, calmer rows, and one column that stands out. */
+.compare-table-wrap .compare-table th,.compare-table-wrap .compare-table td{padding:16px 22px;font-size:14px;line-height:1.4;vertical-align:middle}
+.compare-table-wrap .compare-table thead th{padding:18px 22px;font-size:13px!important;letter-spacing:.02em!important;text-transform:none;font-weight:700;color:#8fa3bb}
+.compare-table-wrap .compare-table thead th:first-child{width:23%}
+.compare-table-wrap .compare-table thead th:nth-child(2){width:21%}
+.compare-table-wrap .compare-table thead th:nth-child(3){width:25%}
+.compare-table-wrap .compare-table thead th:nth-child(4){width:31%;color:#7fb1ff;border-top:2px solid #3d7df2}
+.compare-table tbody th{color:#c3d1e2}
+.compare-table tbody td{color:#93a5ba}
+.compare-table tbody .revo-col{color:#e8eef7;font-weight:600;background:rgba(45,94,172,.1)}
+.compare-table tbody tr:hover th,.compare-table tbody tr:hover td{background:rgba(45,94,172,.07)}
+.compare-table tbody tr:hover .revo-col{background:rgba(45,94,172,.17)}
+.cmp{display:flex;align-items:center;gap:11px;min-width:0}
+.cmp-text{min-width:0}
+.cmp-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%}
+.cmp-mark svg{width:12px;height:12px}
+.cmp-mark.yes{color:#4bd58b;background:rgba(75,213,139,.14)}
+.cmp-mark.part{color:#c5a85c;background:rgba(197,168,92,.15)}
+.compare-footnote{font-size:11.5px;color:#71849b}
+html.light .compare-table-wrap .compare-table th,html.light .compare-table-wrap .compare-table td{border-color:#e0e7f0!important}
+html.light .compare-table-wrap .compare-table thead th:nth-child(4){color:#245fca!important;border-top-color:#3d7df2!important}
+html.light .compare-table tbody th{color:#2b3b52!important}
+html.light .compare-table tbody td{color:#4f637a!important}
+html.light .compare-table tbody td.revo-col{color:#111b2b!important;background:#eef4ff!important}
+html.light .cmp-mark.yes{color:#14783f}html.light .cmp-mark.part{color:#7d6114}
+
+/* Phones: each capability is a block with the three products below each other. */
+@media(max-width:650px){
+  .compare-table,.compare-table tbody{display:block;width:100%}
+  .compare-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .compare-table tbody tr{display:block;border-bottom:1px solid #15283d}
+  .compare-table tbody tr:last-child{border-bottom:0}
+  html.light .compare-table tbody tr{border-color:#e0e7f0}
+  .compare-table-wrap .compare-table tbody th{display:block;padding:14px 16px 6px;border:0;font-size:14px}
+  .compare-table-wrap .compare-table tbody td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:7px 16px;border:0;font-size:13.5px}
+  .compare-table-wrap .compare-table tbody td:before{content:attr(data-col);font-size:12.5px;font-weight:500;color:#71849b}
+  html.light .compare-table tbody td:before{color:#5c6d83}
+  .compare-table-wrap .compare-table tbody td.revo-col{margin-top:5px;padding:11px 16px}
+  .compare-table-wrap .compare-table tbody td.revo-col:before{color:#7fb1ff;font-weight:700}
+  html.light .compare-table-wrap .compare-table tbody td.revo-col:before{color:#245fca}
+}
