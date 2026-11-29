@@ -25,6 +25,7 @@ export interface SiteContent {
     revostreamControlCenter: string;
     scenesSourcesToolsAndLiveProduction: string;
     tryIt: string;
+    skip: string;
     mockupLabel: string;
   };
   features: {
@@ -199,6 +200,7 @@ export const productContent: Record<Language, SiteContent> = {
       "goLive": "⌁ Go live",
       "revostreamControlCenter": "RevoStream Control Center",
       "scenesSourcesToolsAndLiveProduction": " · scenes, sources, tools and live production",
+      "skip": "Skip to content",
       "tryIt": "Try it: the buttons work. Nothing is recorded or sent.",
       "mockupLabel": "Interactive mockup of the RevoStream window"
     },
@@ -372,6 +374,7 @@ export const productContent: Record<Language, SiteContent> = {
       "goLive": "⌁ Rozpocznij transmisję",
       "revostreamControlCenter": "Centrum sterowania RevoStream",
       "scenesSourcesToolsAndLiveProduction": " · sceny, źródła, narzędzia i produkcja na żywo",
+      "skip": "Przejdź do treści",
       "tryIt": "Wypróbuj: przyciski działają. Nic nie jest nagrywane ani wysyłane.",
       "mockupLabel": "Interaktywny podgląd okna RevoStream"
     },

@@ -16,6 +16,7 @@ const { content, demo } = Astro.props;
 </div>
 </div>
 <div class="tour-stage"><div class="demo-wrap"><StudioMockup label={demo.mockupLabel} /><div class="tour-note"><strong>{demo.tryIt}</strong><span>{demo.revostreamControlCenter}</span></div></div></div>
+<a class="tour-skip" href="#capabilities">{demo.skip}</a>
 </div>
 <div class="tour-marks" aria-hidden="true"></div>
 </section>
