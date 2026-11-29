@@ -631,3 +631,9 @@ html.light .eyebrow{background:#e9f0fe!important;border-color:#c3d5fa!important}
 }
 /* The hero has the same link. */
 @media(max-width:360px){nav .gh{display:none}}
+
+/* Release state of each platform. */
+.platform .tag.stable{color:#4bd58b!important;border-color:#20583e!important;background:#0b2218!important}
+.platform .tag.beta{color:#ffd24a!important;border-color:#6b5312!important;background:#2a2108!important}
+html.light .platform .tag.stable{color:#14683a!important;border-color:#a9dcbf!important;background:#e8f8ee!important}
+html.light .platform .tag.beta{color:#7a5600!important;border-color:#ecd07a!important;background:#fff5d3!important}

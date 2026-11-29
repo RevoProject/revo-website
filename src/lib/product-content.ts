@@ -14,8 +14,6 @@ export interface SiteContent {
     viewOnGithub: string;
     availableFor: string;
     stable: string;
-    experimental: string;
-    experimental2: string;
   };
   demo: {
     productDemo: string;
@@ -190,9 +188,7 @@ export const productContent: Record<Language, SiteContent> = {
       "downloadForLinux": " Download for Linux ",
       "viewOnGithub": " View on GitHub",
       "availableFor": "Available for",
-      "stable": "Stable",
-      "experimental": "Experimental",
-      "experimental2": "Experimental"
+      "stable": "Stable"
     },
     "demo": {
       "productDemo": "Product demo",
@@ -365,9 +361,7 @@ export const productContent: Record<Language, SiteContent> = {
       "downloadForLinux": " Pobierz dla Linux ",
       "viewOnGithub": " Zobacz na GitHub",
       "availableFor": "Dostępne dla",
-      "stable": "Stabilna",
-      "experimental": "Eksperymentalna",
-      "experimental2": "Eksperymentalna"
+      "stable": "Stabilna"
     },
     "demo": {
       "productDemo": "Demo produktu",
