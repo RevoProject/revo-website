@@ -116,10 +116,18 @@ export const escape = (text: string): string =>
 export const icon = (name: string, size: number, label = ''): string =>
   `<svg class="ri" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${icons[name] ?? ''}</svg>${label}`;
 
+/** Whether the text of a source can be edited. */
+export const isText = (source?: Source): boolean => source?.kind === 'title' || source?.kind === 'bar';
+export const firstText = (scene: Scene): string => scene.sources.find(isText)?.id ?? '';
+
+/** Long text gets smaller instead of leaving its box. */
+const fitted = (s: Source, size: number): number =>
+  Math.min(size, Math.max(5, Math.floor((s.w * 1.6) / Math.max(1, s.text?.length ?? 1))));
+
 const PICTURES: Record<string, (source: Source) => string> = {
-  title: (s) => `<b class="pic-title" style="font-size:${Math.round(s.h * 0.72)}px">${escape(s.text ?? '')}</b>`,
+  title: (s) => `<b class="pic-title" style="font-size:${fitted(s, Math.round(s.h * 0.72))}px">${escape(s.text ?? '')}</b>`,
   clock: (s) => `<span class="pic-clock" data-clock>${escape(s.text ?? '')}</span>`,
-  bar: (s) => `<span class="pic-bar">${escape(s.text ?? '')}</span>`,
+  bar: (s) => `<span class="pic-bar" style="font-size:${fitted(s, 12)}px">${escape(s.text ?? '')}</span>`,
   logo: () => '<svg viewBox="0 0 40 40" class="pic-fill" style="color:#5b8cff"><path fill="currentColor" d="M7 7h15.5C30.5 7 35 11.2 35 17.3c0 5-3.1 8.5-8.1 9.5L35 33H25.8l-7.3-8.1H14V33H7V7Zm7 6v5.9h7.7c2.5 0 4-1.1 4-3s-1.5-2.9-4-2.9H14Z"/><path fill="currentColor" opacity=".72" d="M4 5h5v30H4z"/></svg>',
   night: () => '<svg viewBox="0 0 600 338" preserveAspectRatio="none" class="pic-fill"><rect width="600" height="338" fill="#0a1030"/><rect y="120" width="600" height="218" fill="#1a2a66" opacity=".55"/><circle cx="470" cy="84" r="34" fill="#e9ecff"/><circle cx="456" cy="76" r="30" fill="#0a1030"/><path d="M0 250 90 160l60 60 90-110 110 130 70-70 90 90 90-60v178H0Z" fill="#131c48"/><path d="M0 300 120 226l100 60 120-84 130 84 130-70v122H0Z" fill="#0a0f2a"/><g fill="#cdd6ff"><circle cx="60" cy="50" r="1.4"/><circle cx="140" cy="90" r="1"/><circle cx="230" cy="40" r="1.5"/><circle cx="330" cy="70" r="1"/><circle cx="390" cy="34" r="1.4"/><circle cx="560" cy="130" r="1.2"/><circle cx="290" cy="110" r=".9"/></g></svg>',
   dusk: () => '<svg viewBox="0 0 600 338" preserveAspectRatio="none" class="pic-fill"><rect width="600" height="338" fill="#2a1450"/><path d="M0 338V210c120-50 200 30 310 0s180-60 290-20v148Z" fill="#4a1d78"/><path d="M0 338v-70c140-40 220 30 340 10s170-30 260-10v70Z" fill="#7a2b8f"/></svg>',

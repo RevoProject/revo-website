@@ -1,5 +1,5 @@
 // Behaviour of the mockup. Loaded when it is about to be seen.
-import { escape, icon, initialScenes, newSources, pictureOf, scenesMarkup, sourceFor, sourcesMarkup, themes, themeStyle, type Scene, type Source } from './model';
+import { escape, firstText, icon, initialScenes, isText, newSources, pictureOf, scenesMarkup, sourceFor, sourcesMarkup, themes, themeStyle, type Scene, type Source } from './model';
 
 type Kind = 'Cut' | 'Fade' | 'Slide' | 'Swipe' | 'Luma wipe';
 const KINDS: [Kind, string][] = [
@@ -19,7 +19,7 @@ export function mount(root: HTMLElement) {
   let scenes = initialScenes();
   let active = 'soon';
   let preview = '';
-  let selected = '';
+  let selected = firstText(scenes[0]);
   let studio = false;
   let live = false;
   let record = false;
@@ -80,6 +80,7 @@ export function mount(root: HTMLElement) {
   const draw = () => {
     html('[data-scenes]', scenesMarkup(scenes, active, studio ? preview : ''));
     html('[data-sources]', sourcesMarkup(current(), selected));
+    $('[data-do="edit-text"]').hidden = !isText(find(selected));
     win.classList.toggle('is-studio-mode', studio);
     if (studio) html('[data-preview]', pictureOf(scenes.find((s) => s.id === preview) ?? current()));
     toggle('studio', studio, 'is-studio', '');
@@ -116,7 +117,7 @@ export function mount(root: HTMLElement) {
     const before = program.innerHTML;
     remember();
     active = id;
-    selected = '';
+    selected = firstText(current());
     redraw();
     play(before);
   };
@@ -140,6 +141,12 @@ export function mount(root: HTMLElement) {
         body += '</div>';
       }
       return shell('Add Source', 800, body, act('close', 'Cancel'), 640);
+    },
+    'edit-text': () => {
+      const s = find(selected);
+      return shell('Edit text', 420, `<div class="r-muted" style="font-size:11px">${escape(s?.name ?? '')}</div>` +
+        `<input class="r-input" type="text" maxlength="60" autocomplete="off" aria-label="Text" value="${escape(s?.text ?? '')}">` +
+        '<div class="r-error" role="alert" hidden>Enter the text first</div>', act('close', 'Cancel') + act('apply-text', 'Apply', true));
     },
     mixer: () => shell('Audio Mixer', 800, Object.keys(volumes).map((name) => {
       const quiet = muted.has(name);
@@ -205,11 +212,36 @@ export function mount(root: HTMLElement) {
     settings: () => show('settings'),
     close: () => show(''),
     'add-source': () => show('add-source'),
+    'edit-text': () => {
+      if (!isText(find(selected))) return;
+      show('edit-text');
+      const input = layer.querySelector<HTMLInputElement>('.r-input');
+      input?.focus({ preventScroll: true });
+      input?.select();
+    },
+    'apply-text': () => {
+      const s = find(selected);
+      const input = layer.querySelector<HTMLInputElement>('.r-input');
+      if (!s || !input) return;
+      if (!input.value.trim()) {
+        layer.querySelector<HTMLElement>('.r-error')!.hidden = false;
+        input.focus({ preventScroll: true });
+        return;
+      }
+      if (input.value !== s.text) {
+        remember();
+        s.text = input.value;
+      }
+      show('');
+      redraw();
+      $('[data-do="edit-text"]').focus({ preventScroll: true });
+    },
     'add-scene': () => {
       remember();
       count += 1;
       const id = `new-${count}`;
       scenes.push({ id, name: `scene-${count}`, sources: [] });
+      selected = '';
       const before = program.innerHTML;
       active = id;
       redraw();
@@ -239,6 +271,7 @@ export function mount(root: HTMLElement) {
       show('');
       const before = program.innerHTML;
       active = pattern.id;
+      selected = firstText(pattern);
       redraw();
       play(before);
     },
@@ -282,6 +315,7 @@ export function mount(root: HTMLElement) {
     else if (target.dataset.source) { selected = target.dataset.source; draw(); }
   });
   root.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.target as Element).matches('.r-input')) { event.preventDefault(); actions['apply-text'](''); }
     if (event.key === 'Escape' && modal) { show(''); event.stopPropagation(); }
   });
 

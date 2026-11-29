@@ -92,7 +92,7 @@ export function setup() {
         const mark = document.createElement('i');
         mark.dataset.step = card.dataset.step!;
         // Where the middle of the screen is once the block holds still.
-        const start = 'max(50svh - 12px, var(--pin-h) + 15px - 50svh)';
+        const start = 'max(50svh - 12px, var(--pin-h) + var(--skip-gap, 33px) - 50svh)';
         const early = index === 0 ? 30 : 0;
         mark.style.top = `calc(${start} + ${index * 34 - early}svh)`;
         mark.style.height = `${34 + early + (index === cards.length - 1 ? 38 : 0)}svh`;

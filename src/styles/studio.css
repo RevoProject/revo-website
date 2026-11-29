@@ -177,7 +177,7 @@ button[aria-pressed=true]>.r-switch{justify-content:flex-end;background:var(--r-
    cards hold still together while the scroll goes through the features. */
 @media(max-width:1099px) and (max-aspect-ratio:4/5) and (min-height:560px) and (prefers-reduced-motion:no-preference){
   .tour{position:relative;height:calc(var(--pin-h,900px) + 140svh);padding:0;margin-bottom:24px}
-  .tour-pin{position:sticky;top:min(12px,calc(100svh - var(--pin-h,900px) - 15px))}
+  .tour-pin{position:sticky;top:min(12px,calc(100svh - var(--pin-h,900px) - var(--skip-gap,33px)))}
   .tour-marks{display:block;position:absolute;inset:0 auto 0 0;width:1px;pointer-events:none;z-index:-1}
   .tour-marks i{position:absolute;left:0;width:1px}
 }
@@ -202,8 +202,18 @@ button[aria-pressed=true]>.r-switch{justify-content:flex-end;background:var(--r-
 html.light .tour-skip{color:#566a84}html.light .tour-skip:hover{color:#172236}
 @media(min-width:1100px){.tour-skip{grid-column:2}}
 @media(min-width:1100px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
-  .tour-skip{position:absolute;bottom:15px;align-self:end;z-index:5}
+  .tour-skip{position:absolute;bottom:33px;align-self:end;z-index:5}
 }
 /* Smallest phones: the note gives its room to the link. */
 @media(max-width:650px) and (max-height:700px){.tour-note{display:none}}
 @media(max-width:650px){.tour-skip{margin-top:-6px}}
+
+/* What can be done with the selected source, before Add source. */
+.r-tail{display:flex;align-items:center;gap:4px}
+.rs-win .r-quick{display:flex;align-items:center;height:29px;padding:0 8px;border-radius:6px;background:var(--r-active);white-space:nowrap}
+.rs-win .r-quick[hidden]{display:none}
+.rs-win .r-quick:hover{filter:brightness(1.15)}
+.rs-win .r-input{display:block;width:100%;height:34px;margin-top:8px;padding:0 8px;border:1px solid var(--r-line2);border-radius:6px;background:var(--r-raised);color:var(--r-text);font:inherit;user-select:text;-webkit-user-select:text}
+.rs-win .r-input:focus{outline:none;border-color:var(--r-accent)}
+.r-error{margin-top:8px;color:var(--r-danger);font-size:11px}
+@media(max-width:650px) and (max-height:620px){.tour{--skip-gap:15px}}
