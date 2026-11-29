@@ -117,6 +117,7 @@ export interface SiteContent {
     theExperienceOfAModernStudio: string;
     yourObsConceptsAndEcosystemWith: string;
     capability: string;
+    operatingSystems: string;
     yes: string;
     interface: string;
     classic: string;
@@ -294,6 +295,7 @@ export const productContent: Record<Language, SiteContent> = {
       "theExperienceOfAModernStudio": "The experience of a modern studio.",
       "yourObsConceptsAndEcosystemWith": "Your OBS concepts and ecosystem — with a modern desktop experience and a roadmap toward a Rust-native architecture.",
       "capability": "Capability",
+      "operatingSystems": "Operating systems",
       "yes": "Yes",
       "interface": "Interface",
       "classic": "Classic",
@@ -469,6 +471,7 @@ export const productContent: Record<Language, SiteContent> = {
       "theExperienceOfAModernStudio": "Doświadczenie nowoczesnego studia.",
       "yourObsConceptsAndEcosystemWith": "Twoje koncepcje i ekosystem OBS — z nowoczesnym doświadczeniem desktopowym i planem przejścia do architektury natywnej dla Rust.",
       "capability": "Możliwość",
+      "operatingSystems": "Systemy operacyjne",
       "yes": "Tak",
       "interface": "Interfejs",
       "classic": "Klasyczny",

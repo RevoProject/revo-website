@@ -3,7 +3,7 @@ import "../styles/compare-table.css";
 import type { SiteContent } from "../lib/product-content";
 interface Props { content: SiteContent["comparison"]; }
 const { content } = Astro.props;
-type Mark = "yes" | "part" | "none" | "";
+type Mark = "yes" | "part" | "";
 type Cell = [mark: Mark, text: string];
 // A mark says how well something is covered; plain facts have none.
 const rows: { name: string; cells: [Cell, Cell, Cell] }[] = [
@@ -11,7 +11,8 @@ const rows: { name: string; cells: [Cell, Cell, Cell] }[] = [
   { name: content.obsPlugins, cells: [["yes", content.native], ["part", content.supported], ["yes", content.supported2]] },
   { name: "Scenes & sources", cells: [["yes", content.yes], ["yes", content.yes], ["yes", content.yes]] },
   { name: content.productionTools, cells: [["yes", content.yes], ["yes", content.yes], ["yes", content.yes]] },
-  { name: "Open source", cells: [["yes", content.yes], ["none", "—"], ["yes", content.yes]] },
+  { name: "Open source", cells: [["yes", `${content.yes} (GPL-2.0+)`], ["yes", `${content.yes} (GPL-3.0)`], ["yes", `${content.yes} (AGPL-3.0)`]] },
+  { name: content.operatingSystems, cells: [["", "Windows, Linux, macOS"], ["", "Windows, macOS"], ["", "Windows, Linux, macOS"]] },
   { name: content.extensible, cells: [["yes", content.yes], ["part", content.limited], ["yes", content.openAndExtensible]] },
   { name: content.performance, cells: [["", content.native2], ["", content.higherOverhead], ["", content.benchmarkInProgress]] },
   { name: content.architecture, cells: [["", "C / C++"], ["", "Platform ecosystem*"], ["", "libobs → Rust core"]] },
@@ -42,8 +43,8 @@ const paths = { yes: "m5 12.5 4.5 4.5L19 7.5", part: "M6 12h12" };
             {row.cells.map(([mark, text], index) => (
               <td class:list={{ "revo-col": index === 2 }} data-col={products[index]}>
                 <span class="cmp">
-                  {(mark === "yes" || mark === "part") && <span class={`cmp-mark ${mark}`}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[mark]}/></svg></span>}
-                  <span class:list={["cmp-text", mark === "none" && "dash"]}>{text.trim()}</span>
+                  {mark && <span class={`cmp-mark ${mark}`}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[mark]}/></svg></span>}
+                  <span class="cmp-text">{text.trim()}</span>
                 </span>
               </td>
             ))}
