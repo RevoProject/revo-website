@@ -4,7 +4,7 @@
 
 /** Where the window looks on small screens: scale and the point in the middle. */
 const CAMERA: Record<string, [scale: number, x: number, y: number]> = {
-  live: [1.75, 0.72, 0.3],
+  live: [1.3, 0.62, 0.3],
   scenes: [1.9, 0.27, 0.8],
   plugins: [1.5, 0.5, 0.5],
   open: [1.2, 0.5, 0.45],
@@ -19,6 +19,7 @@ export function setup() {
   const camera = root.querySelector<HTMLElement>('.rs-cam')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const pinned = matchMedia('(min-width:1100px) and (min-height:620px) and (prefers-reduced-motion:no-preference)');
+  const folded = matchMedia('(max-width:1099px) and (max-aspect-ratio:4/5) and (min-height:560px) and (prefers-reduced-motion:no-preference)');
   const small = matchMedia('(max-width:800px)');
   let studio: { step(name: string): void } | undefined;
   let step: string | undefined;
@@ -83,6 +84,21 @@ export function setup() {
         marks.append(mark);
         watching!.observe(mark);
       });
+    } else if (folded.matches) {
+      // The window and its cards are held together; each card gets a stretch of the scroll.
+      root.dataset.mark = '2';
+      watching.observe(root);
+      cards.forEach((card, index) => {
+        const mark = document.createElement('i');
+        mark.dataset.step = card.dataset.step!;
+        // Where the middle of the screen is once the block holds still.
+        const start = 'max(50svh - 12px, var(--pin-h) + 12px - 50svh)';
+        const early = index === 0 ? 30 : 0;
+        mark.style.top = `calc(${start} + ${index * 34 - early}svh)`;
+        mark.style.height = `${34 + early + (index === cards.length - 1 ? 38 : 0)}svh`;
+        marks.append(mark);
+        watching!.observe(mark);
+      });
     } else {
       root.dataset.mark = '2';
       watching.observe(root);
@@ -90,14 +106,20 @@ export function setup() {
     }
     look();
   };
-  for (const query of [pinned, calm, small]) query.addEventListener('change', arrange);
+  const pin = tour.querySelector<HTMLElement>('.tour-pin')!;
+  new ResizeObserver(() => tour.style.setProperty('--pin-h', `${pin.offsetHeight}px`)).observe(pin);
+  // The way back up would cover the last card while the block holds still.
+  new IntersectionObserver(([entry]) => {
+    document.documentElement.classList.toggle('tour-held', entry.isIntersecting);
+  }, { rootMargin: '-50% 0px -50% 0px' }).observe(tour);
+  for (const query of [pinned, folded, calm, small]) query.addEventListener('change', arrange);
   arrange();
 
   cards.forEach((card) => card.addEventListener('click', () => {
     const name = card.dataset.step!;
     root.dataset.built && (root.dataset.built = '2');
     const mark = marks.querySelector<HTMLElement>(`[data-step="${name}"]`);
-    if (pinned.matches && mark) {
+    if ((pinned.matches || folded.matches) && mark) {
       const top = mark.getBoundingClientRect().top + scrollY + mark.offsetHeight / 2 - innerHeight / 2;
       scrollTo({ top, behavior: 'smooth' });
     }
