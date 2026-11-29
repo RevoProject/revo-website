@@ -1,0 +1,24 @@
+---
+import '../styles/studio.css';
+import '../styles/hero-frame.css';
+import { initialScenes, pictureOf } from '../studio/model';
+// The production in one look: three scenes, changed by a slide, a wipe, and a fade.
+const scenes = initialScenes();
+---
+<div class="hf" data-hero-frame aria-hidden="true">
+  <div class="hf-inner">
+    <div class="hf-screen">
+      <div class="hf-fit">{scenes.map((scene, index) => <div class={`hf-scene hf-${index}`} set:html={pictureOf(scene)} />)}</div>
+      <span class="hf-live"><i></i>LIVE</span>
+    </div>
+    <div class="hf-strip">
+      {scenes.map((scene, index) => <span style={`--i:${index}`}><b>{scene.name}</b></span>)}
+      <em class="hf-meter"><i></i><i></i></em>
+    </div>
+  </div>
+</div>
+<script>
+  // Nothing moves while it is out of sight.
+  const frame = document.querySelector('[data-hero-frame]');
+  if (frame) new IntersectionObserver(([entry]) => frame.classList.toggle('is-away', !entry.isIntersecting)).observe(frame);
+</script>
